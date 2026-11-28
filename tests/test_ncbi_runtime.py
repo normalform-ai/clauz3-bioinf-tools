@@ -10,9 +10,9 @@ import clauz3
 import deal
 import pytest
 
-from tools.ncbi.trusted import client as client_module
-from tools.ncbi.trusted import effects
-from tools.ncbi.trusted.client import Client, Config, NcbiError
+from cz3tools.ncbi.trusted import client as client_module
+from cz3tools.ncbi.trusted import effects
+from cz3tools.ncbi.trusted.client import Client, Config, NcbiError
 
 
 class FakeTransport:

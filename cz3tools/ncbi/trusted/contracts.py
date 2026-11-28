@@ -10,8 +10,14 @@ the effect bodies enforce at runtime.
 from clauz3.spec import ContractSpec, contract, effect
 from clauz3.spec import no_guarantees as core_no_guarantees
 
-from tools.ncbi.trusted.effects import efetch, elink, esearch, esearch_count, esummary
-from tools.ncbi.trusted.events import EntrezQuery
+from cz3tools.ncbi.trusted.effects import (
+    efetch,
+    elink,
+    esearch,
+    esearch_count,
+    esummary,
+)
+from cz3tools.ncbi.trusted.events import EntrezQuery
 
 Request = effect(esearch, esearch_count, esummary, efetch, elink)
 Search = effect(esearch, esearch_count)

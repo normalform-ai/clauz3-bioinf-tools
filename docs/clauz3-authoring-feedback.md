@@ -57,7 +57,7 @@ Pain points found while authoring bioinformatics layers, to feed back into
    - Repro: copy `tests/cases/ncbi/*.py`, replace
      `requests_at_most_loop_fail.py` with `docs/repro/loop_count_bound_retmax5.py`,
      then run `python -m clauz3._prove_cases --import-root . --trusted-root
-     tools/ncbi/trusted cases/ncbi/*_pass.py cases/ncbi/*_fail.py` several
+     cz3tools/ncbi/trusted cases/ncbi/*_pass.py cases/ncbi/*_fail.py` several
      times.
    - Our suite now uses bounds that fail fast, so it no longer depends on
      this path.
@@ -88,9 +88,9 @@ Pain points found while authoring bioinformatics layers, to feed back into
     see every clauz3 decorator as untyped. Workaround: a mypy override with
     `follow_untyped_imports = true`.
 11. **Agent guidance does not ship.** `clauz3 install` copies
-    `tools/<domain>/` only, so the repo `AGENTS.md` that the skill asks for is
+    `cz3tools/<domain>/` only, so the repo `AGENTS.md` that the skill asks for is
     not installed, and the generated skill omits it. Patterns like "copy with
-    `list()`" therefore have to go in `tools/<domain>/README.md`. Does the
+    `list()`" therefore have to go in `cz3tools/<domain>/README.md`. Does the
     generated skill read that README? The skill should say which file
     reaches consuming agents.
 12. **The generated skill points consumers at `builtin:clauz3-authoring`**

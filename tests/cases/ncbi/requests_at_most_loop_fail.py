@@ -1,7 +1,7 @@
 import clauz3
 
-from tools.ncbi.trusted import contracts as ncbi
-from tools.ncbi.trusted.effects import elink, esearch
+from cz3tools.ncbi.trusted import contracts as ncbi
+from cz3tools.ncbi.trusted.effects import elink, esearch
 
 
 @clauz3.guarantee(ncbi.requests_at_most(3))
