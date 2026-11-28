@@ -1,0 +1,48 @@
+[project]
+name = "clauz3-bioinf-tools"
+version = "0.1.0"
+description = "Clauz3 trusted libraries for bioinformatics databases and tools"
+readme = "README.md"
+requires-python = ">=3.11"
+license = "Apache-2.0"
+dependencies = ["clauz3"]
+
+[tool.uv.sources]
+# Track the clauz3 dev workspace until the features used here are released.
+clauz3 = { path = "../../orca/workspaces/clauz3/cz3-moar-ui", editable = true }
+
+[dependency-groups]
+dev = [
+    "mypy>=1.15.0",
+    "pytest>=8.3.0",
+    "ruff>=0.11.0",
+]
+
+[tool.uv]
+package = false
+
+[tool.pytest.ini_options]
+testpaths = ["tests", "tools"]
+filterwarnings = ["ignore::DeprecationWarning:clauz3.*"]
+addopts = "--doctest-modules --ignore=tests/cases -m 'not live'"
+markers = ["live: contacts real external services"]
+pythonpath = ["."]
+
+[tool.ruff]
+line-length = 88
+target-version = "py311"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP", "S"]
+
+[tool.ruff.lint.per-file-ignores]
+"tests/**" = ["S101"]
+
+[tool.mypy]
+strict = true
+explicit_package_bases = true
+
+[[tool.mypy.overrides]]
+# clauz3 ships no py.typed marker; read its inline annotations anyway.
+module = ["clauz3", "clauz3.*"]
+follow_untyped_imports = true

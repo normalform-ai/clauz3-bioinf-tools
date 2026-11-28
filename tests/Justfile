@@ -1,0 +1,16 @@
+# Proof suites for every domain. `clauz3 test` overrides CLAUZ3/PYTHON so the
+# suite also runs from an installed wheel, where `uv` is absent.
+clauz3 := env_var_or_default("CLAUZ3", "uv run clauz3")
+python := env_var_or_default("PYTHON", "uv run python")
+
+prove-cases := python + " -m clauz3._prove_cases --import-root .."
+
+test: lint cases
+
+lint:
+    {{clauz3}} lint ../tools/ncbi/trusted/effects.py
+
+cases: ncbi
+
+ncbi:
+    {{prove-cases}} --trusted-root ../tools/ncbi/trusted cases/ncbi/*_pass.py cases/ncbi/*_fail.py

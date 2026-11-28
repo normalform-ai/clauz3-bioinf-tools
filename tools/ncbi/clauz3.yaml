@@ -1,0 +1,38 @@
+schema_version: 1
+name: ncbi
+title: NCBI E-utilities
+summary: Search and retrieve NCBI Entrez records such as genes, proteins, sequences, PubMed and ClinVar.
+description: |
+  Read-only access to NCBI Entrez through the E-utilities API: count and
+  search records, fetch typed summaries, download full records as text
+  (FASTA, GenBank, PubMed abstracts), and follow links between databases
+  (for example gene to PubMed). Every request goes to
+  eutils.ncbi.nlm.nih.gov; no effect accepts a URL.
+
+  Contracts can restrict which Entrez databases are queried, cap the number
+  of calls and ids, pin exact search terms, and keep a known string out of
+  search terms. Searches that NCBI silently broadens (by dropping terms it
+  cannot match) raise instead of returning results.
+
+  Requests are throttled to NCBI's published limits (3/s, or 10/s with an
+  API key) within one process. Search terms and ids are sent to NCBI.
+requirements:
+  setup:
+    - id: ncbi-api-key
+      kind: configuration
+      title: Optional NCBI API key and contact email
+      description: >-
+        Without configuration, requests are limited to 3 per second. An API
+        key raises this to 10 per second; NCBI asks heavy users to identify
+        themselves with an email address.
+      instructions: |
+        Create a key under Account settings at https://www.ncbi.nlm.nih.gov/account/
+        and export NCBI_API_KEY (and optionally NCBI_EMAIL) in the environment
+        that launches Clauz3. Do not put the key in agent programs.
+      documentation: https://www.ncbi.nlm.nih.gov/books/NBK25497/
+      applies_to:
+        - esearch
+        - esearch_count
+        - esummary
+        - efetch
+        - elink
