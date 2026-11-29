@@ -3,8 +3,14 @@
 import clauz3
 import pytest
 
-from tools.ncbi.trusted.client import NcbiError
-from tools.ncbi.trusted.effects import efetch, elink, esearch, esearch_count, esummary
+from cz3tools.ncbi.trusted.client import NcbiError
+from cz3tools.ncbi.trusted.effects import (
+    efetch,
+    elink,
+    esearch,
+    esearch_count,
+    esummary,
+)
 
 pytestmark = pytest.mark.live
 

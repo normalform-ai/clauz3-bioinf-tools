@@ -1,7 +1,7 @@
 import clauz3
 
-from tools.ncbi.trusted import contracts as ncbi
-from tools.ncbi.trusted.effects import efetch, esearch
+from cz3tools.ncbi.trusted import contracts as ncbi
+from cz3tools.ncbi.trusted.effects import efetch, esearch
 
 
 @clauz3.guarantee(ncbi.no_guarantees())

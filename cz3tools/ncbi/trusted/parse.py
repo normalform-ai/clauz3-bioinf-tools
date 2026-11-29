@@ -16,7 +16,7 @@ from typing import Any, TypeVar
 
 import clauz3
 
-from tools.ncbi.trusted.client import NcbiError
+from cz3tools.ncbi.trusted.client import NcbiError
 
 RowT = TypeVar("RowT", bound=clauz3.Row)
 
@@ -32,7 +32,7 @@ def check_ids(ids: list[str], pattern: re.Pattern[str] = UID_PATTERN) -> None:
     >>> check_ids(["7157&db=pubmed"])
     Traceback (most recent call last):
     ...
-    tools.ncbi.trusted.client.NcbiError: malformed id '7157&db=pubmed'
+    cz3tools.ncbi.trusted.client.NcbiError: malformed id '7157&db=pubmed'
     """
     for value in ids:
         if not pattern.match(value):
@@ -90,7 +90,7 @@ def search_ids(body: bytes, retmax: int) -> list[str]:
     ...            b' "errorlist": {"phrasesnotfound": ["zzqx"]}}}', 5)
     Traceback (most recent call last):
     ...
-    tools.ncbi.trusted.client.NcbiError: NCBI did not run the query ... ['zzqx'])
+    cz3tools.ncbi.trusted.client.NcbiError: NCBI did not run the query ... ['zzqx'])
     """
     ids = _search_result(body).get("idlist")
     if not isinstance(ids, list) or not all(isinstance(i, str) for i in ids):
@@ -186,7 +186,7 @@ def fetched_text(body: bytes) -> str:
     >>> fetched_text(b"<eFetchResult><ERROR>bad id</ERROR></eFetchResult>")
     Traceback (most recent call last):
     ...
-    tools.ncbi.trusted.client.NcbiError: efetch reported an error
+    cz3tools.ncbi.trusted.client.NcbiError: efetch reported an error
     """
     text = body.decode("utf-8", errors="replace")
     if not text.strip():
@@ -211,7 +211,7 @@ def linked_ids(body: bytes, db: str, linkname: str, retmax: int) -> list[str]:
     >>> linked_ids(body, "pubmed", "gene_pubmed", 1)  # doctest: +ELLIPSIS
     Traceback (most recent call last):
     ...
-    tools.ncbi.trusted.client.NcbiError: elink found 2 ... more than retmax=1
+    cz3tools.ncbi.trusted.client.NcbiError: elink found 2 ... more than retmax=1
     """
     linksets = _json(body, "elink").get("linksets")
     if not isinstance(linksets, list) or len(linksets) != 1:

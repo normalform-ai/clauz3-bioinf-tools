@@ -22,9 +22,9 @@ import clauz3
 import deal
 from clauz3.events import performs
 
-from tools.ncbi.trusted import parse
-from tools.ncbi.trusted.client import default_client
-from tools.ncbi.trusted.events import EntrezQuery
+from cz3tools.ncbi.trusted import parse
+from cz3tools.ncbi.trusted.client import default_client
+from cz3tools.ncbi.trusted.events import EntrezQuery
 
 RowT = TypeVar("RowT", bound=clauz3.Row)
 

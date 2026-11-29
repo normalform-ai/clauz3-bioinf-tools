@@ -8,9 +8,9 @@ prove-cases := python + " -m clauz3._prove_cases --import-root .."
 test: lint cases
 
 lint:
-    {{clauz3}} lint ../tools/ncbi/trusted/effects.py
+    {{clauz3}} lint ../cz3tools/ncbi/trusted/effects.py
 
 cases: ncbi
 
 ncbi:
-    {{prove-cases}} --trusted-root ../tools/ncbi/trusted cases/ncbi/*_pass.py cases/ncbi/*_fail.py
+    {{prove-cases}} --trusted-root ../cz3tools/ncbi/trusted cases/ncbi/*_pass.py cases/ncbi/*_fail.py

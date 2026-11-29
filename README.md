@@ -16,7 +16,7 @@ robotics and automation are out of scope here.
 
 | Domain | Status | Covers |
 |---|---|---|
-| [`ncbi`](tools/ncbi/README.md) | first release | E-utilities: esearch, esummary, efetch, elink |
+| [`ncbi`](cz3tools/ncbi/README.md) | first release | E-utilities: esearch, esummary, efetch, elink |
 
 Planned, in order: `uniprot`, `ensembl`, `pdb`/`alphafold`, `variants`
 (gnomAD and Open Targets fixed GraphQL queries), `ebi`, `clinical`, `blast`,
@@ -33,8 +33,8 @@ clauz3 install /path/to/clauz3-bioinf-tools --into my-project --skills
 ```python
 import clauz3
 
-from tools.ncbi.trusted import contracts as ncbi
-from tools.ncbi.trusted.effects import esearch, esummary
+from cz3tools.ncbi.trusted import contracts as ncbi
+from cz3tools.ncbi.trusted.effects import esearch, esummary
 
 
 class Gene(clauz3.Row):

@@ -1,6 +1,6 @@
 # Writing programs against these libraries
 
-For agents writing Clauz3 programs that use `tools.<domain>.trusted`. For
+For agents writing Clauz3 programs that use `cz3tools.<domain>.trusted`. For
 developing the libraries themselves, see `README.md` and the
 `clauz3-authoring` skill.
 
