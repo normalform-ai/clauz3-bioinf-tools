@@ -42,6 +42,10 @@ A search with zero hits is a valid empty result.
 Call budgets count adapter calls. One call makes at most three physical HTTP
 requests (one plus two retries on 429/5xx).
 
+Policies that span libraries, such as `only_services(["ncbi"])`, are in
+[`biocore`](../biocore/README.md). `ncbi` imports its events from there, so the
+two must be installed together, as `clauz3 install` of this repository does.
+
 ## Setup
 
 Optional: export `NCBI_API_KEY` (raises the limit from 3 to 10 requests per

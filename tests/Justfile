@@ -4,13 +4,25 @@ clauz3 := env_var_or_default("CLAUZ3", "uv run clauz3")
 python := env_var_or_default("PYTHON", "uv run python")
 
 prove-cases := python + " -m clauz3._prove_cases --import-root .."
+ncbi-roots := "--trusted-root ../cz3tools/biocore/trusted --trusted-root ../cz3tools/ncbi/trusted"
 
 test: lint cases
 
 lint:
     {{clauz3}} lint ../cz3tools/ncbi/trusted/effects.py
 
-cases: ncbi
+cases: biocore ncbi
 
-ncbi:
-    {{prove-cases}} --trusted-root ../cz3tools/ncbi/trusted cases/ncbi/*_pass.py cases/ncbi/*_fail.py
+# `remotedemo` is a mock layer: a second service, and one that sends data out.
+# Its import root comes first because it lies inside the repository root.
+biocore:
+    {{python}} -m clauz3._prove_cases --import-root layers --import-root .. --trusted-root layers/cz3tools/remotedemo/trusted {{ncbi-roots}} cases/biocore/*_pass.py cases/biocore/*_fail.py
+
+# Two processes, so they can also be run side by side.
+ncbi: ncbi-pass ncbi-fail
+
+ncbi-pass:
+    {{prove-cases}} {{ncbi-roots}} cases/ncbi/*_pass.py
+
+ncbi-fail:
+    {{prove-cases}} {{ncbi-roots}} cases/ncbi/*_fail.py

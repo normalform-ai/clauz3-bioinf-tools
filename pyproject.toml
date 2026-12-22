@@ -20,7 +20,9 @@ package = false
 [tool.pytest.ini_options]
 testpaths = ["tests", "cz3tools"]
 filterwarnings = ["ignore::DeprecationWarning:clauz3.*"]
-addopts = "--doctest-modules --ignore=tests/cases -m 'not live'"
+# Every domain has trusted/client.py etc.; import them by full dotted name.
+consider_namespace_packages = true
+addopts = "--import-mode=importlib --doctest-modules --ignore=tests/cases --ignore=tests/layers -m 'not live'"
 markers = ["live: contacts real external services"]
 pythonpath = ["."]
 
