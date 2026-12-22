@@ -157,3 +157,25 @@ Pain points found while authoring bioinformatics layers, to feed back into
    `uv run -v` reports a platform-tag mismatch (`macosx_13_3_arm64` wheel on
    macOS 26) and reinstalls it each time. Parallel `uv run` commands then race
    and can fail with `No module named 'z3.z3consts'`. `UV_NO_SYNC=1` avoids it.
+
+### Found building `ensembl` (2026-12-22)
+
+- **A violated precondition can be reported as "vacuous".** `sequence_region`
+  requires `start <= end` and ensures `len(result) == end - start + 1`. Calling
+  it with `end` 100 below `start` gives `vacuous assumptions are contradictory`
+  instead of the precondition's message: the postcondition is assumed even
+  though the precondition failed, and a negative length contradicts it. The
+  program is still refused, but the agent is not told what to fix.
+- **Coordinates from a lookup need three guards.** The canonical flow (look up a
+  gene, then query its region) proves only after the agent checks
+  `1 <= start`, `start <= end` and the span, because `ensures` cannot state
+  facts about row fields. Per-row postconditions would remove this boilerplate.
+- **No documented way to combine two relations in one contract.** "Every
+  sequence is at most L letters" is a condition on `max_length` for one effect
+  and on `end - start + 1` for another. `ContractSpec` has no `&`, and
+  `ConjunctionSpec` is undocumented, so this is two contracts here.
+- **Allowlist literals dominate the file.** The species list appears once per
+  effect (7 copies) plus the runtime tuple (see item 8 above).
+- **Two libraries in one repository break pytest doctests** ("import file
+  mismatch" on `trusted/effects.py`) unless `consider_namespace_packages = true`
+  is set.
