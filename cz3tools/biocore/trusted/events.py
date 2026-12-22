@@ -62,7 +62,7 @@ class ServiceQuery(ServiceEvent):
 class Egress(ServiceEvent):
     """User data leaves this machine for the service.
 
-    ``kind`` says what leaves, e.g. ``"sequence"`` or ``"variants"``. Search
+    ``kind`` says what leaves, e.g. ``"sequence"`` or ``"variant"``. Search
     terms and record ids sent by a ``ServiceQuery`` are not declared as egress.
     """
 

@@ -3,9 +3,10 @@
 Each effect makes one read-only request to a fixed host (``search.rcsb.org``,
 ``data.rcsb.org`` or ``alphafold.ebi.ac.uk``) built from typed arguments; no
 effect accepts a URL or an RCSB query. Each performs one ``RcsbQuery`` or
-``AlphaFoldQuery`` event. Only ``alphafold_download`` touches the disk: it
-performs the stdlib filesystem ``Write`` event on its ``path``. Bodies run only
-under ``clauz3 run``.
+``AlphaFoldQuery`` event; ``pdb_search_sequence`` also performs
+``SequenceEgress``, because it sends the user's sequence. Only
+``alphafold_download`` touches the disk: it performs the stdlib filesystem
+``Write`` event on its ``path``. Bodies run only under ``clauz3 run``.
 
 Ids and model versions are checked at runtime, not by preconditions, so values
 returned by one effect can be passed to another without a guard.
@@ -25,7 +26,11 @@ from cz3tools.filesystem.trusted.events import Write
 
 from cz3tools.pdb_alphafold.trusted import parse
 from cz3tools.pdb_alphafold.trusted.client import StructureError, default_client
-from cz3tools.pdb_alphafold.trusted.events import AlphaFoldQuery, RcsbQuery
+from cz3tools.pdb_alphafold.trusted.events import (
+    AlphaFoldQuery,
+    RcsbQuery,
+    SequenceEgress,
+)
 from cz3tools.pdb_alphafold.trusted.parse import (
     AlphaFoldModel,
     PdbEntry,
@@ -137,7 +142,7 @@ def pdb_search_uniprot(accession: str, max_results: int) -> list[str]:
 )
 @deal.has("network", "io", "global", "import")
 @clauz3.trusted
-@performs(lambda sequence: RcsbQuery(sequence))
+@performs(lambda sequence: [RcsbQuery(sequence), SequenceEgress()])
 def pdb_search_sequence(
     sequence: str, min_identity_percent: int, max_results: int
 ) -> list[str]:

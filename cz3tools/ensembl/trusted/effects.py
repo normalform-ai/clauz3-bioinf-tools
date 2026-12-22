@@ -13,8 +13,8 @@ Coordinates are 1-based and inclusive, on the assembly Ensembl currently serves
 (GRCh38 for human). Agents should pass every argument explicitly: defaults are
 not recorded in effect facts, so contracts cannot see them.
 
-``vep_hgvs`` and ``vep_region`` send variants to Ensembl. That is egress: a
-variant observed in a person can be identifying.
+``vep_hgvs`` and ``vep_region`` send variants to Ensembl, so they also perform
+``VariantEgress``: a variant observed in a person can be identifying.
 """
 
 from __future__ import annotations
@@ -27,7 +27,7 @@ from clauz3.events import performs
 
 from cz3tools.ensembl.trusted import parse
 from cz3tools.ensembl.trusted.client import default_client
-from cz3tools.ensembl.trusted.events import EnsemblQuery
+from cz3tools.ensembl.trusted.events import EnsemblQuery, VariantEgress
 
 RowT = TypeVar("RowT", bound=clauz3.Row)
 
@@ -286,7 +286,7 @@ def overlap_region(
 )
 @deal.has("network", "io", "global", "import")
 @clauz3.trusted
-@performs(lambda species: EnsemblQuery(species))
+@performs(lambda species: [EnsemblQuery(species), VariantEgress()])
 def vep_hgvs(
     schema: type[RowT], species: str, hgvs: str, max_results: int
 ) -> list[RowT]:
@@ -350,7 +350,7 @@ def vep_hgvs(
 )
 @deal.has("network", "io", "global", "import")
 @clauz3.trusted
-@performs(lambda species: EnsemblQuery(species))
+@performs(lambda species: [EnsemblQuery(species), VariantEgress()])
 def vep_region(
     schema: type[RowT],
     species: str,

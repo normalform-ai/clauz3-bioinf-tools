@@ -20,6 +20,13 @@ needs at least one selected library that can send data out.
 Search terms and record ids sent by a query are not egress. Use
 `no_remote_calls()` to rule those out too.
 
+These effects send user data:
+
+| Effect | `service` | `kind` |
+|---|---|---|
+| `ensembl`: `vep_hgvs`, `vep_region` | `ensembl` | `variant` |
+| `pdb_alphafold`: `pdb_search_sequence` | `rcsb` | `sequence` |
+
 ## Service names
 
 | Library | `service` |
@@ -45,6 +52,11 @@ class UniProtQuery(ServiceQuery):
 ```
 
 Effects then declare `@performs(lambda: UniProtQuery())`.
+
+An effect that sends user data (a sequence, variant, structure or file) must
+also perform an `Egress` subclass, or `no_egress()` would wrongly prove:
+`@performs(lambda species: [EnsemblQuery(species), VariantEgress()])`.
+
 `service` is a class attribute because Clauz3 event fields must be parameters
 of the trusted function. A class that forgets it is refused by
 `only_services`.

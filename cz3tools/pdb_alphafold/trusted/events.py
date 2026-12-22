@@ -7,10 +7,11 @@ including ones added later. (``@performs`` accepts only effect parameters as
 field values, so the service cannot be a literal ``service`` field.)
 
 ``alphafold_download`` also performs the stdlib filesystem ``Write`` event, so
-filesystem contracts constrain where it saves files.
+filesystem contracts constrain where it saves files. ``pdb_search_sequence``
+also performs ``SequenceEgress``.
 """
 
-from cz3tools.biocore.trusted.events import ServiceQuery
+from cz3tools.biocore.trusted.events import Egress, ServiceQuery
 
 
 class StructureQuery(ServiceQuery):
@@ -35,3 +36,14 @@ class AlphaFoldQuery(StructureQuery):
     """Service: AlphaFold DB (alphafold.ebi.ac.uk)."""
 
     service = "alphafold"
+
+
+class SequenceEgress(Egress):
+    """A protein sequence is sent to RCSB PDB's sequence search.
+
+    >>> SequenceEgress().service, SequenceEgress().kind
+    ('rcsb', 'sequence')
+    """
+
+    service = "rcsb"
+    kind = "sequence"
