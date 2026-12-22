@@ -18,8 +18,9 @@ robotics and automation are out of scope here.
 |---|---|---|
 | [`biocore`](cz3tools/biocore/README.md) | events only | shared events and cross-library policies such as `only_services` |
 | [`ncbi`](cz3tools/ncbi/README.md) | first release | E-utilities: esearch, esummary, efetch, elink |
+| [`uniprot`](cz3tools/uniprot/README.md) | first release | UniProtKB search, entry by accession, id mapping |
 
-Planned, in order: `uniprot`, `ensembl`, `pdb`/`alphafold`, `variants`
+Planned, in order: `ensembl`, `pdb`/`alphafold`, `variants`
 (gnomAD and Open Targets fixed GraphQL queries), `ebi`, `clinical`, `blast`,
 local NGS tools. See [the strategy](docs/design/tool-strategy.md) and
 [the survey](docs/research/biomni-kdense-survey.md).
