@@ -155,4 +155,4 @@ All local CLI effects go through one runner in biocore:
   attributes, and `resource` is left to each service's subclass (round 3,
   item 15).
 - Preconditions can't read a fluent, so "index only a sorted BAM" can't be a
-  precondition.
+  precondition (round 3, item 21).

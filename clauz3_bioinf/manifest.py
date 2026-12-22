@@ -3,7 +3,8 @@
 The manifest is read off the declarations Clauz3 itself uses: ``@performs``
 events, ``@effect`` fluent updates, and ``requires``/``ensures`` predicates,
 plus the ports from ``cli_tool``. Predicates are exported as the source text of
-their Python expression, over the effect's parameters and ``result``.
+their Python expression, over the effect's parameters and ``result``; helper
+functions they call are defined once, under ``predicates``.
 """
 
 import ast
@@ -13,6 +14,7 @@ import inspect
 import sys
 from collections.abc import Callable, Iterator
 from pathlib import Path
+from types import ModuleType
 from typing import Any
 
 import clauz3
@@ -41,12 +43,45 @@ def build(root: Path) -> Json:
     for path in (*stdlib_roots(), root.resolve()):
         if str(path) not in sys.path:
             sys.path.append(str(path))
-    effects = []
+    effects: list[Json] = []
+    predicates: dict[str, Json] = {}
     for trusted in trusted_dirs(root / "cz3tools"):
         if (trusted / "effects.py").is_file():
             name = ".".join(trusted.relative_to(root).parts) + ".effects"
-            effects += module_effects(name)
-    return {"schema_version": SCHEMA_VERSION, "effects": effects}
+            entries = module_effects(name)
+            effects += entries
+            predicates |= helpers(importlib.import_module(name), entries)
+    return {
+        "schema_version": SCHEMA_VERSION,
+        "effects": effects,
+        "predicates": predicates,
+    }
+
+
+def helpers(module: ModuleType, entries: list[Json]) -> dict[str, Json]:
+    """The functions that conditions in ``entries`` call, by name.
+
+    Each must be a single ``return`` of an expression.
+    """
+    called = {
+        node.func.id
+        for entry in entries
+        for condition in (*entry["requires"], *entry["ensures"])
+        for node in ast.walk(ast.parse(condition["expression"], mode="eval"))
+        if isinstance(node, ast.Call) and isinstance(node.func, ast.Name)
+    }
+    found = {}
+    for name in sorted(called & set(vars(module))):
+        definition = ast.parse(inspect.getsource(vars(module)[name])).body[0]
+        assert isinstance(definition, ast.FunctionDef)  # noqa: S101
+        body = definition.body[-1]
+        if not isinstance(body, ast.Return) or body.value is None:
+            raise ValueError(f"{name} is not a single returned expression")
+        found[name] = {
+            "parameters": [argument.arg for argument in definition.args.args],
+            "expression": ast.unparse(body.value),
+        }
+    return found
 
 
 def module_effects(module_name: str) -> list[Json]:

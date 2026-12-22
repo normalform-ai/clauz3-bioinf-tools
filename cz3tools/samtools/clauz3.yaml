@@ -1,0 +1,28 @@
+schema_version: 1
+name: samtools
+title: samtools
+summary: Sort, index, subset and count reads in BAM alignment files on this machine.
+description: |
+  Runs samtools 1.25 on local BAM files: sort by coordinate or read name, write
+  an index, extract the reads in one region, and count reads by category. There
+  is one tool per operation, and none accepts free-form options.
+
+  Every file a tool reads or writes is declared, so filesystem contracts apply.
+  With a container program, samtools sees only those files and has no network.
+  Other contracts can require that the BAM files it writes end up sorted and
+  indexed, and limit region sizes.
+dependencies:
+  - stdlib:filesystem
+requirements:
+  setup:
+    - id: container-program
+      kind: service
+      title: A container program to run samtools
+      description: >-
+        samtools runs from a pinned BioContainers image with Apptainer, Podman
+        or Docker. samtools itself does not need to be installed.
+      instructions: |
+        Install Apptainer, Podman or Docker and put it on the PATH used to
+        launch Clauz3. The first run downloads the image. To choose a program,
+        export CLAUZ3_BIOINF_BACKEND as apptainer, podman or docker. Setting it
+        to pixi runs samtools directly on this machine without isolation.

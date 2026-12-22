@@ -18,6 +18,7 @@ robotics and automation are out of scope here.
 |---|---|---|
 | [`biocore`](cz3tools/biocore/README.md) | shared | events, cross-library policies such as `only_services`, and the container runner |
 | [`ncbi`](cz3tools/ncbi/README.md) | first release | E-utilities: esearch, esummary, efetch, elink |
+| [`samtools`](cz3tools/samtools/README.md) | first release | sort, index, view by region and flagstat on local BAM files |
 | [`uniprot`](cz3tools/uniprot/README.md) | first release | UniProtKB search, entry by accession, id mapping |
 | [`ensembl`](cz3tools/ensembl/README.md) | first release | Ensembl REST: lookup, sequence, region overlap, VEP |
 | [`pdb_alphafold`](cz3tools/pdb_alphafold/README.md) | first release | RCSB PDB search and entries; AlphaFold DB models and downloads |

@@ -50,3 +50,11 @@ selected library can send data out; leave it off in that case.
   database instead, e.g. `esearch("pubmed", "TP53[gene] AND review[pt]", 50)`.
 - A search that NCBI silently broadens (an unmatched term, an unknown
   `[field]`) raises. Fix the term rather than catching the error.
+
+## samtools specifics
+
+- Index right after each sort or region extraction; writing a BAM again makes
+  its index stale. State `outputs_sorted_and_indexed()` to have this checked.
+- Pass `bam + ".bai"` as `output_bai`.
+- Use the contig names in the BAM (`chr1` or `1`); a wrong one raises.
+- State path limits with `cz3tools.filesystem.trusted.contracts`.
