@@ -1,0 +1,24 @@
+schema_version: 1
+name: pdb_alphafold
+title: Protein structures (RCSB PDB and AlphaFold DB)
+summary: Search and describe PDB structures, and look up and download AlphaFold DB predicted models.
+description: |
+  Read-only access to experimental structures in the RCSB PDB and predicted
+  structures in AlphaFold DB. Find PDB entries by words, UniProt accession or
+  protein sequence; read an entry's title, method and resolution and each
+  polymer's sequence and organism; list a protein's AlphaFold models with
+  their confidence; and save model files. Every request goes to
+  search.rcsb.org, data.rcsb.org or alphafold.ebi.ac.uk; no effect accepts a
+  URL or a raw RCSB query.
+
+  Contracts can cap calls and downloads, exclude either service, and pin or
+  screen what is sent. Downloads are filesystem writes, so enable "Files and
+  folders" too to restrict where they are saved.
+
+  Search text, sequences and ids are sent to these public services. PDB files
+  themselves are not downloaded by this library.
+dependencies:
+  - stdlib:filesystem
+requirements:
+  python:
+    - certifi

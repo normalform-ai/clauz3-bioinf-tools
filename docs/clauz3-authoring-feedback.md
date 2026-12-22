@@ -179,3 +179,33 @@ Pain points found while authoring bioinformatics layers, to feed back into
 - **Two libraries in one repository break pytest doctests** ("import file
   mismatch" on `trusted/effects.py`) unless `consider_namespace_packages = true`
   is set.
+
+### Found building `pdb_alphafold` (2026-12-22)
+
+- **Event fields cannot be literals.** The natural design is one
+  `StructureQuery(service, query)` event with `service="alphafold"` fixed per
+  effect, but `@performs` takes only effect parameters. We subclass per service
+  instead, which supports "no RCSB calls" but not a single
+  `only_services([...])` contract.
+- **Preconditions on returned values push guards onto agents.** Bounding
+  `version` with `requires` made the canonical flow (`alphafold_models`, then
+  `alphafold_download(m.model_id, m.version, ...)`) unprovable, because `ensures`
+  cannot state a per-row fact such as `version >= 1`. We check ids and versions
+  at runtime instead. Quantified row postconditions would fix this.
+- **Paths built from returned strings are fragile to prove.** With
+  `path = "results/" + model_id + ".cif"`, guarding `model_id` (no `/`, `.` or
+  `\`) times out; guarding the full `path` with the exact first disjuncts of
+  `is_plain_path` proves. An agent cannot discover this from the message
+  `partially proved assertion (timeout)`. A stdlib "safe component" guard, or
+  documentation of the pattern, would help.
+- **`is_plain_path` lives in the private module `clauz3._path_safety`**, yet
+  every library that declares `Write` needs it. It should be public.
+- **`stdlib:filesystem` is not importable in a source checkout.** Each library
+  repository has to locate `clauz3/stdlib/filesystem` for pytest (`conftest.py`),
+  lint (`PYTHONPATH`) and the proof suite (extra roots), and mypy has to ignore
+  it. A documented helper that prints the import and trusted roots would do.
+- **Two libraries in one repository break pytest doctests** by default
+  ("import file mismatch": every library has `trusted/effects.py`). The fix is
+  `consider_namespace_packages = true`; the skill should mention it.
+- **The skill does not say whether a single `Row` can be returned**, only
+  `list[Row]`. We return one-row lists with `ensures(len(result) == 1)`.
