@@ -27,6 +27,7 @@ Search terms and record ids sent by a query are not egress. Use
 | `uniprot` | `uniprot` |
 | `ensembl` | `ensembl` |
 | `pdb_alphafold` | `rcsb` and `alphafold` |
+| `ebi` | `quickgo`, `interpro` and `chembl` |
 
 ## Declaring events in a new library
 

@@ -21,9 +21,10 @@ robotics and automation are out of scope here.
 | [`uniprot`](cz3tools/uniprot/README.md) | first release | UniProtKB search, entry by accession, id mapping |
 | [`ensembl`](cz3tools/ensembl/README.md) | first release | Ensembl REST: lookup, sequence, region overlap, VEP |
 | [`pdb_alphafold`](cz3tools/pdb_alphafold/README.md) | first release | RCSB PDB search and entries; AlphaFold DB models and downloads |
+| [`ebi`](cz3tools/ebi/README.md) | first release | QuickGO terms and annotations, InterPro entries and protein matches, ChEMBL molecules, targets and activities |
 
 Planned, in order: `variants`
-(gnomAD and Open Targets fixed GraphQL queries), `ebi`, `clinical`, `blast`,
+(gnomAD and Open Targets fixed GraphQL queries), `clinical`, `blast`,
 local NGS tools. See [the strategy](docs/design/tool-strategy.md) and
 [the survey](docs/research/biomni-kdense-survey.md).
 
