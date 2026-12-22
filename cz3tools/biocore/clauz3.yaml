@@ -1,0 +1,13 @@
+schema_version: 1
+name: biocore
+title: Bioinformatics core
+summary: Shared policies for bioinformatics tools, such as which remote services they may contact.
+description: |
+  The vocabulary the other bioinformatics libraries share: remote service
+  queries, user data leaving the machine, spending, local compute, and EDAM
+  operations such as alignment, sorting and variant calling.
+
+  Its contracts span libraries: only the listed services are contacted, no
+  service is contacted, or no user data is sent out. They cover the tools that
+  declare these events, not web access through other libraries. This library
+  has no effects of its own.

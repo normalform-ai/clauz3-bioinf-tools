@@ -16,11 +16,13 @@ robotics and automation are out of scope here.
 
 | Domain | Status | Covers |
 |---|---|---|
+| [`biocore`](cz3tools/biocore/README.md) | events only | shared events and cross-library policies such as `only_services` |
 | [`ncbi`](cz3tools/ncbi/README.md) | first release | E-utilities: esearch, esummary, efetch, elink |
 
 Planned, in order: `uniprot`, `ensembl`, `pdb`/`alphafold`, `variants`
 (gnomAD and Open Targets fixed GraphQL queries), `ebi`, `clinical`, `blast`,
-local NGS tools. See [the survey](docs/research/biomni-kdense-survey.md).
+local NGS tools. See [the strategy](docs/design/tool-strategy.md) and
+[the survey](docs/research/biomni-kdense-survey.md).
 
 ## Install into a project
 

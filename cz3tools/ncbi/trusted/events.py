@@ -5,10 +5,15 @@ database policy covers every effect, including ones added later. ``elink``
 reads two databases (``dbfrom`` and ``db``) and performs two events.
 """
 
-from clauz3.events import Event
+from cz3tools.biocore.trusted.events import ServiceQuery
 
 
-class EntrezQuery(Event):
-    """Records from Entrez database ``db`` are read or searched."""
+class EntrezQuery(ServiceQuery):
+    """Records from Entrez database ``db`` are read or searched.
 
+    >>> EntrezQuery("gene").service
+    'ncbi'
+    """
+
+    service = "ncbi"
     db: str

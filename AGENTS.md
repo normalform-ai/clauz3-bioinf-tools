@@ -34,6 +34,13 @@ over a loop (`ids_requested_at_most`) are not provable yet.
 **Loops cannot accumulate.** No `break`/`continue`/`return`, no appending to
 outer lists, no counters in loop bodies over trusted results.
 
+## Policies across libraries
+
+`cz3tools.biocore.trusted.contracts` has `only_services(["ncbi"])`,
+`no_remote_calls()` and `no_egress()`, which cover every library here. Select
+`biocore` alongside the domain libraries. `no_egress()` is refused when no
+selected library can send data out; leave it off in that case.
+
 ## NCBI specifics
 
 - `esummary` schemas: field names are esummary document keys, typed `str`,

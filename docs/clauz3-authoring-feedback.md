@@ -103,3 +103,25 @@ Pain points found while authoring bioinformatics layers, to feed back into
 14. **Editing files during a batch run aborts later cases** with "trusted
     layer inventory changed; start a new process". This is good behavior;
     noting it so it is not mistaken for a failure.
+
+## Round 3: building `biocore` (2026-12-22, clauz3 0.3.0)
+
+15. **Event fields cannot be literals.** `ServiceQuery("ncbi", db)` is refused:
+    "`@performs`: ServiceQuery.service must be a parameter of the trusted
+    function, not a computed value". A shared vocabulary needs constants that
+    the effect fixes: which service, what kind of data leaves, which tool. We
+    put them in class attributes, one subclass per service, and leave the
+    resource to each subclass because most effects fix that too. Relation lambdas
+    cannot read those, so `only_services` needs its own `Relation` subclass
+    (`cz3tools/biocore/trusted/contracts.py`), which the differential oracle
+    does not support. Accepting `str`/`int`/`bool` literals in `@performs`
+    would reduce it to `ServiceEvent.all(lambda e: e.service in services)`.
+16. **A contract over an event no selected library performs is refused**, which
+    is right when a name has drifted but wrong for a shared vocabulary.
+    `no_egress()` is refused for a program that uses only `ncbi`, where it is
+    plainly true. An event class could opt in to "absent means none".
+17. **Libraries in one repository cannot declare a dependency on each other.**
+    `ncbi` imports `biocore`'s events. `dependencies:` takes only whole
+    sources, and `install.py` rejects a source that depends on itself as a
+    cycle (from reading the code, not tried), so selecting `ncbi` in a
+    workspace does not bring in `biocore`.
