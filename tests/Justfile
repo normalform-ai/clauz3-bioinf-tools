@@ -11,8 +11,9 @@ test: lint cases
 lint:
     {{clauz3}} lint ../cz3tools/ncbi/trusted/effects.py
     {{clauz3}} lint ../cz3tools/uniprot/trusted/effects.py
+    {{clauz3}} lint ../cz3tools/ensembl/trusted/effects.py
 
-cases: biocore ncbi uniprot
+cases: biocore ncbi uniprot ensembl
 
 # `remotedemo` is a mock layer: a second service, and one that sends data out.
 # Its import root comes first because it lies inside the repository root.
@@ -30,3 +31,6 @@ ncbi-fail:
 
 uniprot:
     {{prove-cases}} --trusted-root ../cz3tools/biocore/trusted --trusted-root ../cz3tools/uniprot/trusted cases/uniprot/*_pass.py cases/uniprot/*_fail.py
+
+ensembl:
+    {{prove-cases}} --trusted-root ../cz3tools/biocore/trusted --trusted-root ../cz3tools/ensembl/trusted cases/ensembl/*_pass.py cases/ensembl/*_fail.py

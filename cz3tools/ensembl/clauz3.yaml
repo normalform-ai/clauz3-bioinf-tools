@@ -1,0 +1,19 @@
+schema_version: 1
+name: ensembl
+title: Ensembl genomes
+summary: Look up Ensembl genes and transcripts, retrieve sequences and regions, and predict variant consequences.
+description: |
+  Read-only access to the Ensembl REST service for 14 common species: look up
+  genes and transcripts by stable id or symbol, fetch DNA and protein
+  sequences, list features overlapping a region, and predict variant
+  consequences with VEP. Every request goes to rest.ensembl.org; no effect
+  accepts a URL.
+
+  Contracts can restrict species, cap the number of calls, bound the length of
+  regions and sequences, and limit or forbid sending variants. Results that
+  would exceed a requested size raise instead of being truncated.
+
+  Ids, symbols and regions are sent to Ensembl. The VEP effects also send
+  variants, which can identify a person; use the no_variants_sent contract to
+  rule this out. Requests are throttled to Ensembl's published limit (15/s)
+  within one process.
