@@ -6,14 +6,18 @@ python := env_var_or_default("PYTHON", "uv run python")
 prove-cases := python + " -m clauz3._prove_cases --import-root .."
 ncbi-roots := "--trusted-root ../cz3tools/biocore/trusted --trusted-root ../cz3tools/ncbi/trusted"
 
+# Libraries that write files declare stdlib:filesystem's Write event.
+filesystem := shell(python + " -c 'import clauz3, pathlib; print(pathlib.Path(clauz3.__file__).parent / \"stdlib/filesystem\")'")
+
 test: lint cases
 
 lint:
     {{clauz3}} lint ../cz3tools/ncbi/trusted/effects.py
     {{clauz3}} lint ../cz3tools/uniprot/trusted/effects.py
     {{clauz3}} lint ../cz3tools/ensembl/trusted/effects.py
+    PYTHONPATH={{filesystem}} {{clauz3}} lint ../cz3tools/pdb_alphafold/trusted/effects.py
 
-cases: biocore ncbi uniprot ensembl
+cases: biocore ncbi uniprot ensembl pdb_alphafold
 
 # `remotedemo` is a mock layer: a second service, and one that sends data out.
 # Its import root comes first because it lies inside the repository root.
@@ -34,3 +38,6 @@ uniprot:
 
 ensembl:
     {{prove-cases}} --trusted-root ../cz3tools/biocore/trusted --trusted-root ../cz3tools/ensembl/trusted cases/ensembl/*_pass.py cases/ensembl/*_fail.py
+
+pdb_alphafold:
+    {{prove-cases}} --import-root {{filesystem}} --trusted-root ../cz3tools/biocore/trusted --trusted-root ../cz3tools/pdb_alphafold/trusted --trusted-root {{filesystem}}/cz3tools/filesystem/trusted cases/pdb_alphafold/*_pass.py cases/pdb_alphafold/*_fail.py

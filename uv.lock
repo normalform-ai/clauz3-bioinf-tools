@@ -255,6 +255,7 @@ name = "clauz3-bioinf-tools"
 version = "0.1.0"
 source = { virtual = "." }
 dependencies = [
+    { name = "certifi" },
     { name = "clauz3" },
 ]
 
@@ -266,7 +267,10 @@ dev = [
 ]
 
 [package.metadata]
-requires-dist = [{ name = "clauz3", specifier = ">=0.3.0" }]
+requires-dist = [
+    { name = "certifi", specifier = ">=2026.10.18" },
+    { name = "clauz3", specifier = ">=0.3.0" },
+]
 
 [package.metadata.requires-dev]
 dev = [

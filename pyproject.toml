@@ -5,7 +5,10 @@ description = "Clauz3 trusted libraries for bioinformatics databases and tools"
 readme = "README.md"
 requires-python = ">=3.11"
 license = "Apache-2.0"
-dependencies = ["clauz3>=0.3.0"]
+dependencies = [
+    "certifi>=2026.10.18",
+    "clauz3>=0.3.0",
+]
 
 [dependency-groups]
 dev = [
@@ -44,3 +47,8 @@ explicit_package_bases = true
 # clauz3 ships no py.typed marker; read its inline annotations anyway.
 module = ["clauz3", "clauz3.*"]
 follow_untyped_imports = true
+
+[[tool.mypy.overrides]]
+# Ships inside clauz3 as an import root (see conftest.py), not a package.
+module = ["cz3tools.filesystem.*"]
+ignore_missing_imports = true
