@@ -209,3 +209,29 @@ Pain points found while authoring bioinformatics layers, to feed back into
   `consider_namespace_packages = true`; the skill should mention it.
 - **The skill does not say whether a single `Row` can be returned**, only
   `list[Row]`. We return one-row lists with `ensures(len(result) == 1)`.
+
+### Found building `ebi` (2026-12-22, clauz3 0.3.0)
+
+1. **Event fields cannot be constants.** `@performs(lambda: EbiQuery("chembl"))`
+   is refused ("must be a parameter of the trusted function, not a computed
+   value"). A library spanning several services has the service fixed per
+   effect, so it cannot be an event field. We use one event subclass per
+   service and resource. Allowing literal field values would replace eleven
+   classes with `EbiQuery(service, resource)`.
+2. **An allowlist over event classes has to be written as a denylist.**
+   Without a `service` field, `only_services([...])` is a conjunction of
+   `.empty()` over every class *not* listed. A new class missing from that map
+   escapes the policy, so a runtime test has to check the map is complete.
+   This follows from item 1. It also needs `ConjunctionSpec`, which the skill's
+   relation table does not mention.
+3. **Single-record lookups must return a list.** Concrete rows are modeled only
+   as `list[Hit]`, so "get molecule by id" returns a one-element list with
+   `ensures(len(result) == 1)`.
+4. **Row fields have no float or optional type.** ChEMBL measurements become
+   strings and nulls become `""`, so programs cannot compare potencies in
+   proved code (see round 2, item 3).
+5. **Two domains break the default pytest doctest run.** Every domain has
+   `trusted/client.py`, `effects.py` and so on, without `__init__.py`, so
+   `pytest --doctest-modules` stops with "import file mismatch" as soon as a
+   second domain exists. Fix: `--import-mode=importlib` with
+   `consider_namespace_packages = true`. The skill should recommend this.

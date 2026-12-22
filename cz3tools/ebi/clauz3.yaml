@@ -1,0 +1,17 @@
+schema_version: 1
+name: ebi
+title: EBI QuickGO, InterPro and ChEMBL
+summary: Look up GO terms and annotations, protein domains, and bioactive molecules at EMBL-EBI.
+description: |
+  Read-only access to three EMBL-EBI services: QuickGO (Gene Ontology terms,
+  and annotations of a protein), InterPro (entries, and the families and
+  domains matched on a protein) and ChEMBL (molecules, targets and measured
+  bioactivities by id). Every request goes to a fixed path on www.ebi.ac.uk;
+  no effect accepts a URL or query text.
+
+  Contracts can restrict which services and kinds of record are read, cap the
+  number of calls overall or per service, cap rows per call, and pin the
+  proteins that are looked up.
+
+  Requests are spaced at three per second within one process. No API key is
+  needed. Identifiers are sent to EMBL-EBI.
