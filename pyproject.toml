@@ -15,13 +15,14 @@ dev = [
     "mypy>=1.15.0",
     "pytest>=8.3.0",
     "ruff>=0.11.0",
+    "typer>=0.15.0",
 ]
 
 [tool.uv]
 package = false
 
 [tool.pytest.ini_options]
-testpaths = ["tests", "cz3tools"]
+testpaths = ["tests", "cz3tools", "clauz3_bioinf"]
 filterwarnings = ["ignore::DeprecationWarning:clauz3.*"]
 # Every domain has trusted/client.py etc.; import them by full dotted name.
 consider_namespace_packages = true

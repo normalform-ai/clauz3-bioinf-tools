@@ -126,6 +126,21 @@ Pain points found while authoring bioinformatics layers, to feed back into
     cycle (from reading the code, not tried), so selecting `ncbi` in a
     workspace does not bring in `biocore`.
 
+### Found building the runner and manifest
+
+18. **Trusted effects cannot carry a third-party decorator.** An inert decorator
+    that attaches metadata (`@cli_tool(image=..., inputs=...)`) makes every
+    program using the effect "skipped unsupported program body (unsupported
+    decorator)". We attach it with a call after the function instead. The skill
+    should state the rule and suggest that form.
+19. **`@clauz3.trusted` leaves no mark at run time**, so code that exports the
+    effects of a library cannot list them by importing it. We treat every public
+    function in `effects.py` as an effect and raise if one lacks `@performs`.
+20. **The bundled filesystem library is hard to develop against.** It is not
+    importable as `cz3tools.filesystem` until installed, so test suites compute
+    its path inside the clauz3 package, and mypy refuses that path because it
+    lies in site-packages.
+
 ### Found building `uniprot` (2026-12-22)
 
 1. **Event fields cannot be constants.** `@performs(lambda: Query("uniprot"))`
