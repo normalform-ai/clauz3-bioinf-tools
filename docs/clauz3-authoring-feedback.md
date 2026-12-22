@@ -125,3 +125,35 @@ Pain points found while authoring bioinformatics layers, to feed back into
     sources, and `install.py` rejects a source that depends on itself as a
     cycle (from reading the code, not tried), so selecting `ncbi` in a
     workspace does not bring in `biocore`.
+
+### Found building `uniprot` (2026-12-22)
+
+1. **Event fields cannot be constants.** `@performs(lambda: Query("uniprot"))`
+   is refused ("must be a parameter of the trusted function, not a computed
+   value"). A shared event with a `service` field therefore needs either a
+   pointless `service` parameter on every effect or one subclass per service.
+   `UniProtQuery` is a field-less class; `count()` and `empty()` work on it.
+2. **A list argument cannot be checked against an allowlist.**
+   `all(a in allowed for a in e.accessions)` in a relation lambda fails with
+   "unsupported call in effect lambda". So `only_accessions` is only provable
+   for an effect taking one accession, and the batched endpoint
+   (`uniprotkb/accessions`) had to be left out. This pushes libraries toward
+   N+1 requests, the opposite of the "prefer one batched call" advice.
+3. **Budgets cannot be added.** `effect(search).sum(...) +
+   effect(get_entry).count() <= n` raises `TypeError` on `SumSpec`. "At most K
+   entries read, however they were read" needs two separate contracts.
+4. **A trusted effect cannot return a single `RowT`** ("unsupported return
+   annotation"). `get_entry` returns `list[RowT]` with `len(result) == 1`, and
+   the natural `[entry] = get_entry(...)` is refused too ("cannot assign to
+   List"); a `for` loop or `[0]` works.
+5. **Preconditions on strings block chaining.** Requiring even a length bound
+   on `accession` makes `map_ids` then `get_entry(schema, m.target_id)`
+   unprovable, because postconditions cannot describe row fields. The format
+   check is a runtime error instead of a proof obligation.
+6. **`ConjunctionSpec` is undocumented.** The skill does not say how to combine
+   two specs in one contract, and `&` raises `TypeError`. The filesystem
+   library's source shows the answer.
+7. **The reinstall on every `uv run` (item 13 above) is `z3-solver`.**
+   `uv run -v` reports a platform-tag mismatch (`macosx_13_3_arm64` wheel on
+   macOS 26) and reinstalls it each time. Parallel `uv run` commands then race
+   and can fail with `No module named 'z3.z3consts'`. `UV_NO_SYNC=1` avoids it.

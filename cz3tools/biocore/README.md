@@ -24,6 +24,7 @@ Search terms and record ids sent by a query are not egress. Use
 | Library | `service` |
 |---|---|
 | `ncbi` | `ncbi` |
+| `uniprot` | `uniprot` |
 
 ## Declaring events in a new library
 

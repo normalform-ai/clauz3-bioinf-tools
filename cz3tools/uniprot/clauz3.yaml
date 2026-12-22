@@ -1,0 +1,17 @@
+schema_version: 1
+name: uniprot
+title: UniProt
+summary: Search and read UniProtKB protein entries, and map ids to and from UniProtKB.
+description: |
+  Read-only access to the UniProt REST API: count and search UniProtKB
+  entries by gene, protein name, EC number or GO term, read one entry by
+  accession as a typed record, and map ids between UniProtKB and other
+  databases such as Ensembl, NCBI Gene, RefSeq and PDB. Every request goes to
+  rest.uniprot.org; no effect accepts a URL or UniProt query syntax.
+
+  Contracts can cap the number of calls, entries and search results, limit
+  reads to listed accessions, and limit searches to listed organisms or to
+  reviewed (Swiss-Prot) entries.
+
+  No account or API key is needed. Requests are spaced at about three per
+  second within one process. Search values and ids are sent to UniProt.
