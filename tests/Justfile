@@ -13,18 +13,22 @@ test: lint cases
 
 lint:
     {{clauz3}} lint ../cz3tools/ncbi/trusted/effects.py
+    PYTHONPATH={{filesystem}} {{clauz3}} lint ../cz3tools/samtools/trusted/effects.py
     {{clauz3}} lint ../cz3tools/uniprot/trusted/effects.py
     {{clauz3}} lint ../cz3tools/ensembl/trusted/effects.py
     PYTHONPATH={{filesystem}} {{clauz3}} lint ../cz3tools/pdb_alphafold/trusted/effects.py
     {{clauz3}} lint ../cz3tools/ebi/trusted/effects.py
 
-cases: biocore ncbi uniprot ensembl pdb_alphafold ebi
+cases: biocore samtools ncbi uniprot ensembl pdb_alphafold ebi
 
 # Mock layers: `remotedemo` is a second service, and one that sends data out;
 # `clidemo` is a command-line tool that reads and writes files. Their import
 # root comes first because it lies inside the repository root.
 biocore:
     {{python}} -m clauz3._prove_cases --import-root layers --import-root .. --import-root "{{filesystem}}" --trusted-root layers/cz3tools/remotedemo/trusted --trusted-root layers/cz3tools/clidemo/trusted --trusted-root "{{filesystem}}/cz3tools/filesystem/trusted" {{ncbi-roots}} cases/biocore/*_pass.py cases/biocore/*_fail.py
+
+samtools:
+    {{prove-cases}} --import-root "{{filesystem}}" --trusted-root "{{filesystem}}/cz3tools/filesystem/trusted" --trusted-root ../cz3tools/biocore/trusted --trusted-root ../cz3tools/samtools/trusted cases/samtools/*_pass.py cases/samtools/*_fail.py
 
 # Two processes, so they can also be run side by side.
 ncbi: ncbi-pass ncbi-fail

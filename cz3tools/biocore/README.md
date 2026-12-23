@@ -10,6 +10,7 @@ together with any domain library; it has no effects of its own.
 | `only_services(services)` | every declared query, egress or charge involves a listed service, e.g. `["ncbi"]` |
 | `no_remote_calls()` | no declared query, egress or charge on any service |
 | `no_egress()` | no declared user data (sequence, variants, file) is sent out |
+| `threads_at_most(count)` | each tool run on this machine uses at most `count` threads |
 | `no_guarantees()` | no restriction |
 
 They cover effects that declare a biocore event. Clauz3 refuses a contract
@@ -95,6 +96,7 @@ cli_tool(
 
 `just manifest` prints every effect in the repository as JSON:
 parameters, EDAM operations, image, input and output ports, filesystem
-footprint, events, conditions, and fluent updates (`state`). It fails if the
+footprint, events, conditions, and fluent updates (`state`). Helper functions
+used in conditions are defined under `predicates`. It fails if the
 ports and the filesystem events disagree, or if an effect declares no events.
 Conditions are Python expressions over the parameters and `result`.

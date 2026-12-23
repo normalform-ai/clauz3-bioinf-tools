@@ -84,3 +84,22 @@ def test_cli_exports_every_library() -> None:
         {"db": "db"},
     ]
     assert elink["ensures"][0]["expression"] == "len(result) <= retmax"
+
+
+def test_samtools_is_described_without_reading_python() -> None:
+    result = CliRunner().invoke(app, ["manifest", "--root", str(ROOT)])
+    manifest = json.loads(result.output)
+    entries = {entry["name"]: entry for entry in manifest["effects"]}
+    index = entries["samtools_index"]
+    assert index["operations"][0]["name"] == "Indexing"
+    assert index["outputs"][0]["format"].endswith("format_3327")
+    assert index["state"] == [
+        {
+            "fluent": "bam_indexed",
+            "key": {"parameter": "input_bam"},
+            "value": {"constant": "yes"},
+        }
+    ]
+    assert index["requires"][0]["expression"] == "is_tool_path(input_bam)"
+    assert manifest["predicates"]["is_tool_path"]["parameters"] == ["path"]
+    assert "'..' not in path" in manifest["predicates"]["is_tool_path"]["expression"]

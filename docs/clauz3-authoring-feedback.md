@@ -141,6 +141,30 @@ Pain points found while authoring bioinformatics layers, to feed back into
     its path inside the clauz3 package, and mypy refuses that path because it
     lies in site-packages.
 
+### Found building `samtools`
+
+The programs are in `docs/repro/fluents`; run them there with
+`clauz3 prove --trusted-root cz3tools/bam/trusted --import-root . PROGRAM`.
+
+21. **A precondition cannot read a fluent.** "Index only a sorted BAM" would be
+    `@clauz3.requires(lambda bam: Sorted.final[bam] == True)`, meaning the state
+    just before the call. It is refused with "cannot resolve callable target
+    Sorted" (`precondition_reads_fluent.py`). The state at that point is already
+    a prefix of the fold that `.final` computes. Until then the order of steps is
+    checked only at run time, or by a contract on the final state.
+22. **Another library's effects cannot update a fluent.** After `sort` marks a
+    file sorted, a filesystem `write_file`, `copy` or `remove` on that path leaves it
+    marked, and "sorted at the end" still proves (`overwrite_keeps_state.py`).
+    Our contract descriptions say so. An axiom over an event, such as "any
+    `Write(path)` from elsewhere resets `Sorted[path]`", would close this.
+23. **"Every output" needs a third state.** `.final.all` ranges over all paths,
+    including ones never written, so a `bool` fluent cannot say "every BAM we
+    wrote is sorted". We use `str` values with `"untouched"` as the initial one.
+    The fluents reference could show this pattern.
+24. **Fluents do not work in loops over query results** (documented). For
+    pipelines this rules out the common "for each sample from an earlier step".
+    Loops over literal lists do prove.
+
 ### Found building `uniprot` (2026-12-22)
 
 1. **Event fields cannot be constants.** `@performs(lambda: Query("uniprot"))`

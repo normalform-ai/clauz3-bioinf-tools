@@ -13,7 +13,7 @@ from clauz3.events import EventRelation, performed
 from clauz3.spec import ContractSpec, Relation, contract
 from clauz3.spec import no_guarantees as core_no_guarantees
 
-from cz3tools.biocore.trusted.events import Egress, ServiceEvent
+from cz3tools.biocore.trusted.events import Compute, Egress, ServiceEvent
 
 
 @dataclass(frozen=True)
@@ -74,3 +74,9 @@ def no_egress() -> ContractSpec:
     ``no_remote_calls``.
     """
     return Egress.empty()
+
+
+@contract(description="Each bioinformatics tool uses at most {count} threads.")
+def threads_at_most(count: int) -> ContractSpec:
+    """Bound the threads of each tool run on this machine, not their total."""
+    return Compute.all(lambda e: e.threads <= count)
