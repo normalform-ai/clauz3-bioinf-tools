@@ -60,3 +60,14 @@ cli_tool(
     inputs={"input_bam": BAM},
     outputs={"output_bam": BAM},
 )
+
+
+# fmt: off
+@clauz3.requires(lambda count: count > 0, message="count must be > 0, (one line)")
+@clauz3.ensures(lambda count, result: result <= count, message="at most count")
+@clauz3.trusted
+@performs(lambda count: DemoCompute(count))
+def one_line_contracts(count: int) -> int:
+    """Has each contract, message included, on a single line."""
+    raise NotImplementedError
+# fmt: on

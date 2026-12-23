@@ -52,6 +52,17 @@ def test_describes_a_command_line_effect(effects: ModuleType) -> None:
     ]
 
 
+def test_one_line_contract_with_a_message(effects: ModuleType) -> None:
+    """The message is not part of the exported expression."""
+    entry = describe(effects.one_line_contracts, [])
+    assert entry["requires"] == [
+        {"expression": "count > 0", "message": "count must be > 0, (one line)"}
+    ]
+    assert entry["ensures"] == [
+        {"expression": "result <= count", "message": "at most count"}
+    ]
+
+
 def test_ports_must_match_filesystem_events(effects: ModuleType) -> None:
     with pytest.raises(ValueError, match="undeclared_write: write events cover"):
         describe(effects.undeclared_write, [])

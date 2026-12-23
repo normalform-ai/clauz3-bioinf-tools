@@ -19,7 +19,7 @@ import clauz3
 from clauz3.events import PERFORMS_ATTRIBUTE, Event
 from clauz3.fluent import Fluent
 from clauz3.libraries.layout import trusted_dirs
-from deal.introspection import Ensure, Post, Pre, get_contracts
+from deal.introspection import Contract, Ensure, Post, Pre, get_contracts
 
 from cz3tools.biocore.trusted.events import Operation
 from cz3tools.biocore.trusted.ports import TOOL_ATTRIBUTE, CliTool, Port
@@ -78,7 +78,6 @@ def describe(function: Callable[..., Any], fluents: list[Fluent]) -> Json:
     tool: CliTool | None = getattr(function, TOOL_ATTRIBUTE, None)
     if tool is not None:
         _check_ports(function.__name__, tool, footprint)
-    contracts = list(get_contracts(function))
     return {
         "name": function.__name__,
         "module": function.__module__,
@@ -98,10 +97,8 @@ def describe(function: Callable[..., Any], fluents: list[Fluent]) -> Json:
         "outputs": _ports(tool.outputs) if tool else [],
         "footprint": footprint,
         "events": [_event(event) for event in events],
-        "requires": [_predicate(c) for c in contracts if isinstance(c, Pre)][::-1],
-        "ensures": [_predicate(c) for c in contracts if isinstance(c, (Post, Ensure))][
-            ::-1
-        ],
+        "requires": _predicates(function, "requires", (Pre,)),
+        "ensures": _predicates(function, "ensures", (Post, Ensure)),
         "state": [
             {
                 "fluent": fluent.name,
@@ -172,8 +169,41 @@ def _check_ports(name: str, tool: CliTool, footprint: list[Json]) -> None:
             )
 
 
-def _predicate(contract: Pre | Post | Ensure) -> Json:
-    return {
-        "expression": ast.unparse(ast.parse(contract.source, mode="eval")),
-        "message": contract.message,
-    }
+def _predicates(
+    function: Callable[..., Any], decorator: str, kinds: tuple[type[Contract], ...]
+) -> list[Json]:
+    """The predicates given to ``@clauz3.<decorator>``, in source order.
+
+    Messages come from the run-time contracts, expressions from the lambdas in
+    the decorators: deal's own ``source`` text keeps the arguments that follow a
+    lambda on the same line.
+    """
+    # deal lists contracts innermost first.
+    contracts = [c for c in get_contracts(function) if isinstance(c, kinds)][::-1]
+    bodies = _lambda_bodies(inspect.getsource(function), decorator)
+    return [
+        {"expression": body, "message": contract.message}
+        for body, contract in zip(bodies, contracts, strict=True)
+    ]
+
+
+def _lambda_bodies(source: str, decorator: str) -> list[str]:
+    """The body of the lambda passed to each ``@clauz3.<decorator>(...)``.
+
+    >>> source = '''
+    ... @clauz3.requires(lambda n: n > 0, message="n, (positive)")
+    ... def f(n): pass
+    ... '''
+    >>> _lambda_bodies(source, "requires")
+    ['n > 0']
+    """
+    [definition] = ast.parse(source).body
+    assert isinstance(definition, ast.FunctionDef)  # noqa: S101
+    bodies = []
+    for node in definition.decorator_list:
+        match node:
+            case ast.Call(
+                func=ast.Attribute(attr=name), args=[ast.Lambda(body=body)]
+            ) if name == decorator:
+                bodies.append(ast.unparse(body))
+    return bodies
