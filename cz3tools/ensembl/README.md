@@ -16,6 +16,8 @@ Read-only access to `https://rest.ensembl.org/`. No API key is needed.
 
 **Egress:** `vep_hgvs` and `vep_region` send the variant to Ensembl. A variant
 from a person can be identifying; `no_variants_sent()` proves none is sent.
+Both effects perform an `Egress` event, so biocore's `no_egress()` rules them out
+too. Ids, symbols and region coordinates are not egress.
 
 - `species`: homo_sapiens, mus_musculus, rattus_norvegicus, danio_rerio,
   drosophila_melanogaster, caenorhabditis_elegans, saccharomyces_cerevisiae,

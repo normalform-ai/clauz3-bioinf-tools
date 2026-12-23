@@ -1,10 +1,11 @@
 """What Ensembl effects do, stated over the species whose data they read.
 
 Every effect performs exactly one :class:`EnsemblQuery`, so a species policy
-covers every effect, including ones added later.
+covers every effect, including ones added later. The VEP effects also perform
+:class:`VariantEgress`, because they send a variant to the service.
 """
 
-from cz3tools.biocore.trusted.events import ServiceQuery
+from cz3tools.biocore.trusted.events import Egress, ServiceQuery
 
 
 class EnsemblQuery(ServiceQuery):
@@ -19,3 +20,14 @@ class EnsemblQuery(ServiceQuery):
 
     service = "ensembl"
     species: str
+
+
+class VariantEgress(Egress):
+    """A variant is sent to Ensembl VEP.
+
+    >>> VariantEgress().service, VariantEgress().kind
+    ('ensembl', 'variant')
+    """
+
+    service = "ensembl"
+    kind = "variant"

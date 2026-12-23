@@ -14,6 +14,6 @@ description: |
   would exceed a requested size raise instead of being truncated.
 
   Ids, symbols and regions are sent to Ensembl. The VEP effects also send
-  variants, which can identify a person; use the no_variants_sent contract to
-  rule this out. Requests are throttled to Ensembl's published limit (15/s)
+  variants, which can identify a person; use the no_variants_sent contract, or
+  no_egress from biocore, to rule this out. Requests are throttled to Ensembl's published limit (15/s)
   within one process.

@@ -38,6 +38,10 @@ necessarily every match, and cover experimental structures only.
 Search text is plain words, all of which must match. RCSB's query operators
 (`"`, `|`, `*`, `+` and a leading `-`) are refused; `beta-lactamase` is fine.
 
+**Egress:** `pdb_search_sequence` sends the sequence to RCSB and performs an
+`Egress` event, so biocore's `no_egress()` rules it out. Search text, ids and
+accessions are not egress.
+
 ## Contracts
 
 | Contract | Guarantees |
