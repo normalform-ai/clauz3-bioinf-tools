@@ -20,10 +20,11 @@ lint:
 
 cases: biocore ncbi uniprot ensembl pdb_alphafold ebi
 
-# `remotedemo` is a mock layer: a second service, and one that sends data out.
-# Its import root comes first because it lies inside the repository root.
+# Mock layers: `remotedemo` is a second service, and one that sends data out;
+# `clidemo` is a command-line tool that reads and writes files. Their import
+# root comes first because it lies inside the repository root.
 biocore:
-    {{python}} -m clauz3._prove_cases --import-root layers --import-root .. --trusted-root layers/cz3tools/remotedemo/trusted {{ncbi-roots}} cases/biocore/*_pass.py cases/biocore/*_fail.py
+    {{python}} -m clauz3._prove_cases --import-root layers --import-root .. --import-root "{{filesystem}}" --trusted-root layers/cz3tools/remotedemo/trusted --trusted-root layers/cz3tools/clidemo/trusted --trusted-root "{{filesystem}}/cz3tools/filesystem/trusted" {{ncbi-roots}} cases/biocore/*_pass.py cases/biocore/*_fail.py
 
 # Two processes, so they can also be run side by side.
 ncbi: ncbi-pass ncbi-fail

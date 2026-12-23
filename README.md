@@ -16,7 +16,7 @@ robotics and automation are out of scope here.
 
 | Domain | Status | Covers |
 |---|---|---|
-| [`biocore`](cz3tools/biocore/README.md) | events only | shared events and cross-library policies such as `only_services` |
+| [`biocore`](cz3tools/biocore/README.md) | shared | events, cross-library policies such as `only_services`, and the container runner |
 | [`ncbi`](cz3tools/ncbi/README.md) | first release | E-utilities: esearch, esummary, efetch, elink |
 | [`uniprot`](cz3tools/uniprot/README.md) | first release | UniProtKB search, entry by accession, id mapping |
 | [`ensembl`](cz3tools/ensembl/README.md) | first release | Ensembl REST: lookup, sequence, region overlap, VEP |
@@ -67,7 +67,8 @@ Needs [uv](https://docs.astral.sh/uv/) and [just](https://just.systems/). The
 just test       # ruff, mypy, pytest + doctests, all proof cases
 just pytest     # runtime tests with a fake transport (no network)
 just cases      # *_pass.py must prove, *_fail.py must not
-just live       # smoke tests against the real services
+just live       # smoke tests against the real services and container programs
+just manifest   # every effect as JSON, for workflow and Lean generators
 ```
 
 Feedback on Clauz3 itself, gathered while building these, is in

@@ -11,3 +11,19 @@ description: |
   service is contacted, or no user data is sent out. They cover the tools that
   declare these events, not web access through other libraries. This library
   has no effects of its own.
+
+  It also holds the runner that executes command-line tools in pinned
+  containers, with only their declared files mounted and no network.
+requirements:
+  setup:
+    - id: container-program
+      kind: service
+      title: A container program for command-line tools
+      description: >-
+        Libraries that run command-line tools need Apptainer, Podman or Docker.
+        Remote database libraries do not.
+      instructions: |
+        Install Apptainer, Podman or Docker and put it on the PATH used to
+        launch Clauz3. To choose one, export CLAUZ3_BIOINF_BACKEND as
+        apptainer, podman or docker. Setting it to pixi runs tools directly on
+        this machine without isolation.
